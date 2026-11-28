@@ -23,7 +23,7 @@ limitations under the License.
 >
 > 快速启动、演示步骤、功能与限制见 **[README_DEMO.md](README_DEMO.md)**。
 >
-> 项目文档：[部署验证报告](docs/部署验证报告.md) · [租房合同金额核对](docs/租房合同金额核对.md)
+> 项目文档：[部署验证报告](docs/部署验证报告.md) · [租房合同金额核对](docs/租房合同金额核对.md) · [分支合并与归档](docs/BRANCH_ARCHIVE.md)
 >
 > 前端：React + TypeScript + Vite（`frontend/`）；后端：FastAPI（`backend/`）。
 >
