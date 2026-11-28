@@ -84,13 +84,31 @@ export function CashFlowPage() {
         <p className="mt-1 text-sm leading-6 text-muted-foreground">比较同一付款方、同一币种的时间安排。模型只提取草稿；金额和日期经确认后由程序计算，不自动假设利息或汇率。</p>
       </CardContent>
     </Card>
-    <Card><CardContent className="space-y-3">
-      <div className="flex flex-wrap gap-2"><Button variant="outline" onClick={example} disabled={!!busy}>填入一次付清／三期示例</Button>
-        <Button variant="outline" onClick={() => void restore()} disabled={!!busy}>恢复上次计划</Button></div>
-      <fieldset disabled={!!busy} className="flex flex-wrap items-center gap-2 border-t pt-3">
-        <label className="text-sm">合同文件<input aria-label="提取付款计划的合同" type="file" accept=".pdf,.docx,.txt,.md" className="block max-w-full" onChange={(e) => setDraftFile(e.target.files?.[0] ?? null)} /></label>
-        <label className="text-sm">导入到<select className={inputClass} value={draftIndex} onChange={(e) => setDraftIndex(Number(e.target.value))}>{plans.map((p, i) => <option key={i} value={i}>方案{i + 1}：{p.title}</option>)}</select></label>
-        <Button variant="outline" onClick={() => void extract()}>{busy === 'extract' ? '提取中…' : '从合同提取草稿'}</Button>
+    <Card><CardContent className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium">快速开始</p>
+          <p className="text-xs leading-5 text-muted-foreground">没有现成合同？先用示例，或恢复上次保存的计划。</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={example} disabled={!!busy}>填入一次付清／三期示例</Button>
+          <Button variant="outline" onClick={() => void restore()} disabled={!!busy}>恢复上次计划</Button>
+        </div>
+      </div>
+      <fieldset disabled={!!busy} className="grid gap-4 border-t pt-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <label className="min-w-0 space-y-1.5 text-sm">
+          <span className="block font-medium">合同文件</span>
+          <span className="flex min-h-10 items-center rounded-md border bg-background px-3 py-2">
+            <input aria-label="提取付款计划的合同" type="file" accept=".pdf,.docx,.txt,.md" className="block w-full text-sm" onChange={(e) => setDraftFile(e.target.files?.[0] ?? null)} />
+          </span>
+        </label>
+        <div className="flex min-w-0 flex-wrap items-end gap-2">
+          <label className="min-w-0 flex-1 space-y-1.5 text-sm">
+            <span className="block font-medium">导入到</span>
+            <select className={inputClass} value={draftIndex} onChange={(e) => setDraftIndex(Number(e.target.value))}>{plans.map((p, i) => <option key={i} value={i}>方案{i + 1}：{p.title}</option>)}</select>
+          </label>
+          <Button className="h-10" variant="outline" onClick={() => void extract()}>{busy === 'extract' ? '提取中…' : '从合同提取草稿'}</Button>
+        </div>
       </fieldset>
     </CardContent></Card>
     <form onSubmit={(e) => { e.preventDefault(); void save() }} className="space-y-4">
