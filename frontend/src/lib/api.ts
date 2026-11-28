@@ -555,12 +555,19 @@ export interface RelatedEvidenceExcerpt {
   char_end: number
   quote: string
   relation: 'qualifier' | 'reference'
+  reference_path?: { article: string; from_evidence_id: string; to_evidence_id: string }[]
 }
 
 export interface RelatedEvidence {
   related: RelatedEvidenceExcerpt[]
   extra_quote_chars: number
   omitted: number
+  unresolved_references?: {
+    reference: string
+    from_evidence_id: string
+    reason: 'missing' | 'ambiguous' | 'subpart' | 'depth_limit'
+  }[]
+  unresolved_reference_count?: number
 }
 
 export interface ResolvedEvidence {
