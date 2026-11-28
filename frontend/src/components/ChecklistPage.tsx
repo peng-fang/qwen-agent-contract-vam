@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import type { VamEvidenceInput } from '@/lib/api'
 import {
@@ -209,10 +210,12 @@ export function ChecklistPage({ evidence, onRemoveEvidence, sharedFiles = [], on
   }
 
   return <div className="mx-auto max-w-[1700px] space-y-5">
-    <header className="space-y-2">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">签约前必问清单</h1>
-      <p className="leading-7 text-muted-foreground">从合同里找出签字前最值得问清楚的事项，查看原文和可能后果，把问题直接发给对方。</p>
-    </header>
+    <Card className="border-0 bg-gradient-to-br from-slate-50 to-blue-50 shadow-sm">
+      <CardContent className="p-6">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">签约前必问清单</h1>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">从合同里找出签字前最值得问清楚的事项，查看原文和可能后果，把问题直接发给对方。</p>
+      </CardContent>
+    </Card>
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_680px] 2xl:grid-cols-[minmax(0,1fr)_820px]">
       <div className="min-w-0 space-y-5">
     <form className={panel} onSubmit={run}>

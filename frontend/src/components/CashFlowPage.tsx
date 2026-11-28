@@ -78,8 +78,13 @@ export function CashFlowPage() {
     setPlans([first, second])
   }
   return <div className="space-y-5">
-    <Card><CardHeader><CardTitle>付款计划与现金流</CardTitle></CardHeader><CardContent className="space-y-3">
-      <p className="text-sm text-muted-foreground">比较同一付款方、同一币种的时间安排。模型只提取草稿；金额和日期经确认后由程序计算，不自动假设利息或汇率。</p>
+    <Card className="border-0 bg-gradient-to-br from-slate-50 to-blue-50 shadow-sm">
+      <CardContent className="p-6">
+        <h1 className="text-2xl font-bold tracking-tight">付款计划与现金流</h1>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">比较同一付款方、同一币种的时间安排。模型只提取草稿；金额和日期经确认后由程序计算，不自动假设利息或汇率。</p>
+      </CardContent>
+    </Card>
+    <Card><CardContent className="space-y-3">
       <div className="flex flex-wrap gap-2"><Button variant="outline" onClick={example} disabled={!!busy}>填入一次付清／三期示例</Button>
         <Button variant="outline" onClick={() => void restore()} disabled={!!busy}>恢复上次计划</Button></div>
       <fieldset disabled={!!busy} className="flex flex-wrap items-center gap-2 border-t pt-3">
