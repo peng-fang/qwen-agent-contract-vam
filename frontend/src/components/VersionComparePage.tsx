@@ -67,7 +67,7 @@ export function VersionComparePage() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-0 bg-gradient-to-br from-slate-50 to-emerald-50 shadow-sm">
+      <Card className="border-0 bg-gradient-to-br from-slate-50 to-blue-50 shadow-sm">
         <CardContent className="p-6">
           <h1 className="text-2xl font-bold tracking-tight">合同版本对比</h1>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
