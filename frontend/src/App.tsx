@@ -56,7 +56,7 @@ export default function App() {
     <div className="min-h-screen">
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex max-w-[1700px] flex-wrap items-center justify-between gap-2 px-4 py-4">
-          <div className="text-lg font-semibold">签之前 · 合同核验</div>
+          <div className="text-lg font-semibold">签之前 · {tabs.find((t) => t.key === tab)?.label ?? '合同核验'}</div>
           <nav className="flex flex-wrap gap-1">
             {tabs.map((t) => (
               <button
