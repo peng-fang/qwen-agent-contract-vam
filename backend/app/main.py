@@ -29,7 +29,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.routers import clauses, contract, evidence, vam
-from app.routers import checklist
+from app.routers import checklist, deadlines
 from app.routers import workflows
 from app.schemas import HealthResponse
 
@@ -139,6 +139,7 @@ app.include_router(vam.router)
 app.include_router(checklist.router)
 app.include_router(evidence.router)
 app.include_router(workflows.router)
+app.include_router(deadlines.router)
 
 
 @app.get('/api/health', response_model=HealthResponse)

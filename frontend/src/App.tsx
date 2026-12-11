@@ -4,9 +4,10 @@ import { ContractPage } from './components/ContractPage'
 import { ChecklistPage } from './components/ChecklistPage'
 import { VersionComparePage } from './components/VersionComparePage'
 import { CashFlowPage } from './components/CashFlowPage'
+import { DeadlinePage } from './components/DeadlinePage'
 import type { VamEvidenceInput } from './lib/api'
 
-type Tab = 'contract' | 'compare' | 'versions' | 'checklist' | 'payments'
+type Tab = 'contract' | 'compare' | 'versions' | 'checklist' | 'payments' | 'deadlines'
 
 const tabs: { key: Tab; label: string }[] = [
   { key: 'contract', label: '合同核验' },
@@ -14,6 +15,7 @@ const tabs: { key: Tab; label: string }[] = [
   { key: 'checklist', label: '签约前必问清单' },
   { key: 'versions', label: '版本对比' },
   { key: 'payments', label: '付款计划与现金流' },
+  { key: 'deadlines', label: '关键期限日历' },
 ]
 
 export default function App() {
@@ -98,6 +100,7 @@ export default function App() {
         )}
         {tab === 'versions' && <VersionComparePage />}
         {tab === 'payments' && <CashFlowPage />}
+        <div hidden={tab !== 'deadlines'}><DeadlinePage /></div>
         <div hidden={tab !== 'checklist'}>
           <ChecklistPage
             key={checklistVersion}
